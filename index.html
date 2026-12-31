@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>RetroCam</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RetroCam">
+<meta name="theme-color" content="#b9bdc2">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/camera.css">
+</head>
+<body>
+<!--BODY-->
+<main id="cam">
+  <header id="top">
+    <i class="screw s1"></i><i class="screw s2"></i>
+    <div class="pw"><button class="chrome round small" data-a="power" aria-label="Ligar e desligar"><span data-icon="power"></span></button><i id="led"></i><label>POWER</label></div>
+    <div class="brand"><b>Retro<em>Cam</em></b><small>DIGITAL STILL CAMERA · CCD</small></div>
+    <div class="sh"><button class="shutter" data-a="shutter" aria-label="Disparar"><i></i></button></div>
+  </header>
+
+  <section id="screen">
+    <div id="bezel">
+      <div id="lcd" class="off">
+        <canvas id="view" width="640" height="480" hidden></canvas>
+        <img id="pimg" alt="" hidden><video id="pvideo" playsinline webkit-playsinline hidden></video>
+        <img id="review" alt="" hidden>
+        <div id="thumbs" hidden></div>
+        <div id="boot" hidden><div class="blogo">Retro<em>Cam</em></div><p id="bootmsg"></p><u></u></div>
+        <div id="osd"></div>
+        <div id="shutterfx"></div>
+        <div id="hint">APERTE POWER</div>
+        <div id="grain"></div>
+      </div>
+      <div class="bz"><span>2.5" LCD MONITOR</span><i></i><span>4:3</span></div>
+    </div>
+  </section>
+
+  <section id="controls">
+    <div class="col left">
+      <div class="dialbox">
+        <i class="mark"></i>
+        <div class="knurl"><div id="dialface"></div><button class="hub" data-a="dial" aria-label="Próximo modo"></button></div>
+        <label id="modename">AUTO</label>
+      </div>
+      <div class="pair">
+        <div><button class="chrome pill" data-a="menu">MENU</button></div>
+        <div><button class="chrome pill" data-a="disp">DISP</button></div>
+      </div>
+    </div>
+    <div class="col right">
+      <div class="rocker"><button data-a="wide" aria-label="Afastar">W</button><i></i><button data-a="tele" aria-label="Aproximar">T</button></div>
+      <label>ZOOM</label>
+      <div class="dpad">
+        <div class="ring"></div>
+        <button class="d up" data-a="up" aria-label="Cima"><b></b><small>EV+</small></button>
+        <button class="d down2" data-a="down" aria-label="Baixo"><small>EV−</small><b></b></button>
+        <button class="d lf" data-a="left" aria-label="Esquerda"><b></b><span data-icon="timer"></span></button>
+        <button class="d rt" data-a="right" aria-label="Direita"><span data-icon="flash"></span><b></b></button>
+        <button class="chrome set" data-a="set">SET<br>OK</button>
+      </div>
+      <div class="pair">
+        <div><button class="chrome round" data-a="play" aria-label="Reprodução"><span data-icon="play"></span></button><label>PLAY</label></div>
+        <div><button class="chrome round" data-a="del" aria-label="Excluir"><span data-icon="trash"></span></button><label>DEL</label></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="base">
+    <i class="screw s3"></i>
+    <div class="grip"></div>
+    <div class="plate"><span>4× DIGITAL ZOOM</span><span>COMPACT SYSTEM · RC-S</span></div>
+    <i class="screw s4"></i>
+  </footer>
+  <div id="screenflash"></div>
+  <input type="file" id="file" accept="image/*" hidden>
+</main>
+<!--/BODY-->
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/store.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
