@@ -27,7 +27,7 @@ svg.px{width:1.15em;height:1em;fill:currentColor;vertical-align:-.1em}
  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
  background:var(--brush),linear-gradient(172deg,#eef0f2 0%,#c4c8cd 18%,#e1e4e7 36%,#aeb3b9 62%,#d3d6da 82%,#989da4 100%);
  box-shadow:inset 0 0 0 1px #fff,inset 0 0 0 3px #8d9298,inset 0 0 0 5px #e9ebed,inset 0 0 30px rgba(0,0,0,.18);overflow:hidden}
-#top{display:grid;grid-template-columns:74px 1fr 100px;align-items:center;padding:10px 14px 8px;position:relative;
+#top{display:grid;grid-template-columns:auto 1fr auto;column-gap:6px;align-items:center;padding:10px 14px 8px;position:relative;
  border-bottom:1px solid #777c83;box-shadow:0 1px 0 #fff;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0) 40%,rgba(0,0,0,.08))}
 .screw{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7f8f9,#8b9096 70%,#63686e);box-shadow:inset 0 0 1px #000,0 1px 0 #fff}
 .screw::after{content:"";position:absolute;left:2px;right:2px;top:5px;height:1.5px;background:#4c5156;transform:rotate(38deg)}
@@ -35,7 +35,7 @@ svg.px{width:1.15em;height:1em;fill:currentColor;vertical-align:-.1em}
 .s1{left:6px;top:6px}.s2{right:6px;top:6px}.s3{left:8px;bottom:8px}.s4{right:8px;bottom:8px}
 label{display:block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#4a5057;text-shadow:0 1px 0 #fff;text-align:center;margin-top:4px}
 .pw{display:flex;flex-direction:column;align-items:center;position:relative}
-#led{position:absolute;right:6px;top:4px;width:7px;height:7px;border-radius:50%;background:#4b5a48;box-shadow:inset 0 1px 2px #000,0 1px 0 #fff}
+#led{position:absolute;right:-5px;top:-3px;width:7px;height:7px;border-radius:50%;background:#4b5a48;box-shadow:inset 0 1px 2px #000,0 1px 0 #fff}
 .on #led{background:radial-gradient(circle at 35% 35%,#eaffd8,#4ee61f 55%,#1f7a0a);box-shadow:0 0 7px #5cff2a}
 .brand{text-align:center;text-shadow:0 1px 0 #fff;white-space:nowrap}
 .brand b,.blogo{font-size:25px;font-style:italic;font-weight:800;letter-spacing:-.02em}
@@ -124,7 +124,7 @@ label{display:block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#
 #controls{flex:1;min-height:0;display:flex;justify-content:space-between;align-items:center;padding:4px 16px}
 .col{display:flex;flex-direction:column;align-items:center;gap:6px}
 .left{gap:18px}
-.pair{display:flex;gap:26px;justify-content:center}.left .pair{gap:20px}
+.pair{display:flex;gap:16px;justify-content:center}.left .pair{gap:20px}
 .pair>div{display:flex;flex-direction:column;align-items:center}
 .dialbox{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:9px}
 .mark{position:absolute;top:0;border:6px solid transparent;border-top:8px solid #d3261b;z-index:2}
@@ -136,11 +136,16 @@ label{display:block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#
 .hub{position:absolute;inset:40px;border-radius:50%;background:conic-gradient(#fafbfc,#8a9097,#e9ecee,#7d838a,#fafbfc,#8a9097,#fafbfc);box-shadow:0 2px 5px #000a,inset 0 0 0 1px #fff}
 .hub.down{transform:scale(.95)}
 #modename{font-size:10px;margin-top:7px;color:#20252b}
-.rocker{display:flex;align-items:stretch;height:36px;border-radius:18px;padding:3px;background:#2a2d31;box-shadow:0 0 0 1px #6b7076,0 1px 0 2px #fff,inset 0 2px 4px #000}
-.rocker button{width:54px;font-weight:800;font-size:13px;background:linear-gradient(#fafbfc,#b6bbc1 55%,#d9dde0);box-shadow:0 2px 3px #0008,inset 0 1px 0 #fff}
-.rocker button:first-child{border-radius:15px 3px 3px 15px}.rocker button:last-child{border-radius:3px 15px 15px 3px}
-.rocker button.down{background:linear-gradient(#9da3aa,#c9cdd2);box-shadow:inset 0 2px 5px #0008}
-.rocker i{width:2px;background:#111}
+.zw{display:flex;align-items:center;gap:2px}
+.zw>button{width:28px;height:44px;font-weight:800;font-size:13px;text-shadow:0 1px 0 #fff}
+.zw>button.down{transform:translateY(1px);color:#000}
+#wheel{position:relative;width:112px;height:40px;overflow:hidden;border-radius:8px;cursor:ew-resize;touch-action:none;background:#111;box-shadow:0 0 0 1px #5d6268,0 0 0 3px #c4c8cd,0 1px 0 3px #fff,0 4px 6px rgba(0,0,0,.35)}
+#drum{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#eceef0 0 2px,#7c8288 2px 4px,#b9bec3 4px 6px);background-position:calc(var(--v,0) * -46px) 0;pointer-events:none}
+#drum span{position:absolute;top:10px;left:50%;width:24px;margin-left:-12px;height:19px;line-height:19px;text-align:center;font-size:11px;font-weight:800;background:#e9ebed;border-radius:3px;box-shadow:0 0 0 1px #8a9096;transform:translateX(calc((var(--z) - var(--v,0)) * 46px))}
+#wheel.nouw #drum span:first-child{opacity:.3}
+#wheel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.75),transparent 30%,transparent 70%,rgba(0,0,0,.75)),linear-gradient(rgba(0,0,0,.45),rgba(255,255,255,.18) 40%,rgba(0,0,0,.5))}
+#wheel i{position:absolute;z-index:1;left:50%;top:0;margin-left:-5px;border:5px solid transparent;border-top:7px solid #d3261b;pointer-events:none}
+.chrome.lit{color:#b26a00}
 .dpad{position:relative;width:146px;height:146px;margin:2px 0}
 .ring{position:absolute;inset:0;border-radius:50%;background:var(--brush),conic-gradient(from 20deg,#f4f5f6,#a2a8ae,#e9ebed,#959ba2,#f4f5f6,#a2a8ae,#f4f5f6);
  box-shadow:0 0 0 1px #6c7178,0 0 0 3px #d5d8dc,0 5px 9px rgba(0,0,0,.4),inset 0 1px 0 #fff}
@@ -158,7 +163,7 @@ label{display:block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#
 /* retrato: iPhone 14 Plus e telas altas */
 @media (orientation:portrait) and (min-height:800px) and (min-width:400px){
  #cam:not(.land) :is(.knurl,.dpad){zoom:1.14}#cam:not(.land) .pos{font-size:13px}#cam:not(.land) .pill{width:64px;height:34px}#cam:not(.land) .round{width:46px;height:46px}
- #cam:not(.land) .rocker{height:42px;border-radius:21px}#cam:not(.land) .rocker button{width:62px}#cam:not(.land) .left{gap:24px}#cam:not(.land) .col{gap:8px}
+ #cam:not(.land) #wheel{width:128px;height:44px}#cam:not(.land) .left{gap:24px}#cam:not(.land) .col{gap:8px}
 }
 /* telas baixas */
 @media (orientation:portrait) and (max-height:760px){
@@ -166,7 +171,7 @@ label{display:block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#
  #cam:not(.land) #top{padding-block:4px}#cam:not(.land) .shutter{width:58px;height:58px}#cam:not(.land) .shutter i{width:40px;height:40px}
  #cam:not(.land) :is(.knurl,.dpad){zoom:.84}#cam:not(.land) .left{gap:10px}#cam:not(.land) .col{gap:3px}
 }
-@media (orientation:portrait) and (max-height:600px){#cam:not(.land) :is(.knurl,.dpad){zoom:.68}#cam:not(.land) :is(#top .brand small,.col>label,.bz span){display:none}}
+@media (orientation:portrait) and (max-height:600px){#cam:not(.land) :is(.knurl,.dpad){zoom:.68}#cam:not(.land) :is(#top .brand small,.col>label){display:none}}
 /* horizontal: compacta tradicional (--k e --bz são calculados em layout) */
 #cam.land{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr)}
 #cam.rot{position:absolute;left:0;top:0;margin:0;width:var(--w);height:var(--h);transform-origin:0 0;transform:translateX(var(--h)) rotate(90deg);
@@ -180,15 +185,24 @@ label{display:block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#
 .land #base{display:none}
 .land .col{display:grid;grid-template-columns:auto auto;gap:2px 12px;justify-items:center;align-items:center}
 .land .left{gap:2px 14px}.land .left .pair{flex-direction:column;gap:12px}
-.land .right .rocker{grid-column:1}.land .right>label{grid-column:1;grid-row:2;align-self:start;margin:0}
-.land .right .dpad{grid-column:2;grid-row:1/4}.land .right .pair{grid-column:1;gap:14px}
+.land .right .zw{grid-column:1}.land #wheel{width:84px}.land .zw>button{width:22px}.land .right>label{grid-column:1;grid-row:2;align-self:start;margin:0}
+.land .right .dpad{grid-column:2;grid-row:1/4}.land .right .pair{grid-column:1;gap:6px 14px;flex-wrap:wrap;width:120px}
 .land :is(.knurl,.dpad){zoom:.92}
 /* salvar no Fotos */
 #osd .menu,#osd .dlg,#osd .savebtn{pointer-events:auto}
 #osd .savebtn{position:absolute;left:50%;top:26px;transform:translateX(-50%);font-family:RetroPix,monospace;font-size:11px;color:#111;background:var(--amber);border:1px solid #000;box-shadow:0 0 0 1px #fff;padding:6px 10px;white-space:nowrap;text-shadow:none}
+/* topo: POWER, GIRAR e chave LIVE */
+.tools,.sh{display:flex;align-items:center;gap:10px}
+.tb{display:flex;flex-direction:column;align-items:center}
+.slide{position:relative;width:34px;height:20px;border-radius:10px;background:#16181b;box-shadow:inset 0 2px 4px #000,0 0 0 1px #6b7076,0 1px 0 2px #fff}
+.slide::after{content:"";position:absolute;inset:-12px -4px}
+.slide i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#aeb3b9 60%,#777d84);box-shadow:0 1px 2px #000;transition:left .12s}
+.slide.lit{background:#b56f00}.slide.lit i{left:16px}
+@media (max-width:400px){#cam:not(.land) .brand small{display:none}#cam:not(.land) .brand b{font-size:21px}#cam:not(.land) #top{padding-inline:10px}#cam:not(.land) :is(.tools,.sh){gap:7px}}
+.land #top{grid-template-columns:auto 1fr auto!important;padding-inline:8px;column-gap:2px}
+.land .brand b{font-size:15px}.land :is(.tools,.sh){gap:6px}.land .shutter{width:54px;height:54px}.land .shutter i{width:36px;height:36px}
 /* foco */
-.turn{font-size:8px;font-weight:700;letter-spacing:.18em;color:#cfd3d8;padding:3px 8px;border-radius:4px;background:#24272b;box-shadow:inset 0 1px 0 #52575e,0 1px 2px #000}
-.turn.down{box-shadow:inset 0 2px 4px #000}
+#pimg{-webkit-touch-callout:none}
 #focus{position:absolute;z-index:5;pointer-events:none;color:#fff;transition:left .15s,top .15s,width .15s,height .15s;
  --c:linear-gradient(currentColor,currentColor);background:var(--c) 0 0/14px 2px,var(--c) 0 0/2px 12px,var(--c) 100% 0/14px 2px,var(--c) 100% 0/2px 12px,var(--c) 0 100%/14px 2px,var(--c) 0 100%/2px 12px,var(--c) 100% 100%/14px 2px,var(--c) 100% 100%/2px 12px;background-repeat:no-repeat;filter:drop-shadow(1px 1px 0 #000)}
 #focus span{position:absolute;left:0;bottom:2px;padding:0 4px;white-space:nowrap;font-size:9px}
@@ -202,9 +216,12 @@ label{display:block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#
 <main id="cam">
   <header id="top">
     <i class="screw s1"></i><i class="screw s2"></i>
-    <div class="pw"><button class="chrome round small" data-a="power" aria-label="Ligar e desligar"><span data-icon="power"></span></button><i id="led"></i><label>POWER</label></div>
+    <div class="tools">
+      <div class="pw"><button class="chrome round small" data-a="power" aria-label="Ligar e desligar"><span data-icon="power"></span></button><i id="led"></i><label>POWER</label></div>
+      <div class="tb"><button class="chrome round small" data-a="rotate" aria-label="Girar para horizontal"><span data-icon="rotate"></span></button><label>GIRAR</label></div>
+    </div>
     <div class="brand"><b>Retro<em>Cam</em></b><small>DIGITAL STILL CAMERA · CCD</small></div>
-    <div class="sh"><button class="shutter" data-a="shutter" aria-label="Disparar"><i></i></button></div>
+    <div class="sh"><div class="tb"><button class="slide" data-a="live" aria-label="Modo live"><i></i></button><label>LIVE</label></div><button class="shutter" data-a="shutter" aria-label="Disparar"><i></i></button></div>
   </header>
 
   <section id="screen">
@@ -221,7 +238,7 @@ label{display:block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#
         <div id="hint">APERTE POWER</div>
         <div id="grain"></div>
       </div>
-      <div class="bz"><span>2.5" LCD MONITOR</span><i></i><button class="turn" data-a="rotate" aria-label="Alternar horizontal">GIRAR &#8635;</button></div>
+      <div class="bz"><span>2.5" LCD MONITOR</span><i></i><span>4:3</span></div>
     </div>
   </section>
 
@@ -238,7 +255,7 @@ label{display:block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#
       </div>
     </div>
     <div class="col right">
-      <div class="rocker"><button data-a="wide" aria-label="Afastar">W</button><i></i><button data-a="tele" aria-label="Aproximar">T</button></div>
+      <div class="zw"><button data-a="wide" aria-label="Afastar">W</button><div id="wheel" role="slider" aria-label="Zoom" aria-valuemin="0.5" aria-valuemax="4"><div id="drum"></div><i></i></div><button data-a="tele" aria-label="Aproximar">T</button></div>
       <label>ZOOM</label>
       <div class="dpad">
         <div class="ring"></div>
@@ -250,6 +267,7 @@ label{display:block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#
       </div>
       <div class="pair">
         <div><button class="chrome round" data-a="play" aria-label="Galeria"><span data-icon="gallery"></span></button><label>GALERIA</label></div>
+        <div><button class="chrome round" data-a="flip" aria-label="Trocar entre câmera traseira e frontal"><span data-icon="flip"></span></button><label>FRONTAL</label></div>
         <div><button class="chrome round" data-a="del" aria-label="Excluir"><span data-icon="trash"></span></button><label>DEL</label></div>
       </div>
     </div>
@@ -280,7 +298,7 @@ RC.QUALITY = {eco:.5, normal:.72, fine:.9};
 RC.MODES = ['auto','manual','portrait','landscape','night','macro','timer','flash','video','play'];
 RC.defaults = () => ({
   profile:'digi2005', mode:'auto', lang:'pt', sounds:true, bright:1, datetime:true, stamp:false,
-  flash:'auto', timer:10, format:'4:3', disp:0, facing:'environment', counter:0, rotate:false,
+  flash:'auto', timer:10, format:'4:3', disp:0, facing:'environment', counter:0, rotate:false, live:false,
   profiles: Object.fromEntries(Object.entries(RC.PROFILES).map(([k,v]) =>
     [k, {...v, iso:'auto', ev:0, wb:'auto'}]))
 });
@@ -305,14 +323,14 @@ const PT = {
  on:'LIG', off:'DESL', auto:'AUTO', back:'TRASEIRA', front:'FRONTAL', eco:'ECONÔMICA', normal:'NORMAL', fine:'FINA',
  daylight:'LUZ DIA', cloudy:'NUBLADO', tungsten:'TUNGST.', fluor:'FLUORESC.', run:'OK >', pt:'PORTUGUÊS', en:'ENGLISH',
  powerHint:'APERTE POWER', sensor:'INICIANDO SENSOR', processing:'PROCESSANDO', saved:'SALVA', empty:'SEM IMAGENS', delq:'EXCLUIR IMAGEM?', yes:'SIM', no:'NÃO', deleted:'EXCLUÍDA',
- rotate:'HORIZONTAL', person:'PESSOA', object:'OBJETO', seek:'FOCANDO', nofocus:'SEM FOCO', noCam:'CÂMERA INDISPONÍVEL', denied:'PERMISSÃO NEGADA', insecure:'PRECISA DE HTTPS', noCamHelp:'SET: TENTAR DE NOVO\nMENU: IMPORTAR FOTO\nDISP: CENA DE TESTE', test:'CENA DE TESTE', imported:'IMPORTADA',
+ rotate:'HORIZONTAL', person:'PESSOA', object:'OBJETO', seek:'FOCANDO', nofocus:'SEM FOCO', live:'MODO LIVE', noUW:'0.5X INDISPONÍVEL', frontCam:'CÂMERA FRONTAL', backCam:'CÂMERA TRASEIRA', liveOn:'LIVE LIGADO', liveOff:'LIVE DESLIGADO', noLive:'LIVE NÃO SUPORTADO', saveLive:'SALVAR CLIPE LIVE', holdLive:'SEGURE A FOTO: LIVE', noCam:'CÂMERA INDISPONÍVEL', denied:'PERMISSÃO NEGADA', insecure:'PRECISA DE HTTPS', noCamHelp:'SET: TENTAR DE NOVO\nMENU: IMPORTAR FOTO\nDISP: CENA DE TESTE', test:'CENA DE TESTE', imported:'IMPORTADA',
  noVideo:'VÍDEO NÃO SUPORTADO', noMic:'SEM MICROFONE', rec:'REC', share:'COMPARTILHAR', export:'SALVAR ARQUIVO', info:'INFORMAÇÕES', del:'EXCLUIR', thumbs:'MINIATURAS', playMenu:'GALERIA', photos:'SALVAR NO FOTOS', pickImg:'TOQUE EM SALVAR IMAGEM', pickVid:'TOQUE EM SALVAR VÍDEO', fileOut:'ARQUIVO ENTREGUE',  noShare:'USE SALVAR ARQUIVO', noStore:'SEM ARMAZENAMENTO', full:'MEMÓRIA CHEIA', sim:'SIMULADO', zoom:'ZOOM DIGITAL', help:'▲▼ ESCOLHE  < > MUDA  MENU SAI'
 };
 const EN = {...PT,
  modes:{auto:'AUTO',manual:'MANUAL',portrait:'PORTRAIT',landscape:'SCENERY',night:'NIGHT',macro:'MACRO',timer:'TIMER',flash:'FLASH',video:'MOVIE',play:'GALLERY'},
  profile:'PROFILE', res:'IMAGE SIZE', quality:'QUALITY', ev:'EXPOSURE', wb:'WHITE BAL.', sat:'SATURATION', sharp:'SHARPNESS', grain:'GRAIN', vignette:'VIGNETTE', datetime:'DATE/TIME', sounds:'SOUNDS', bright:'LCD BRIGHT', format:'ASPECT', stamp:'DATE STAMP', lang:'LANGUAGE', facing:'CAMERA', import:'IMPORT PHOTO', scene:'TEST SCENE', reset:'RESET PROFILE',
  on:'ON', off:'OFF', back:'REAR', front:'FRONT', eco:'ECONOMY', fine:'FINE', daylight:'DAYLIGHT', cloudy:'CLOUDY', fluor:'FLUORESC.',
- powerHint:'PRESS POWER', sensor:'SENSOR START', processing:'PROCESSING', saved:'SAVED', rotate:'LANDSCAPE', person:'PERSON', object:'OBJECT', seek:'FOCUSING', nofocus:'NO FOCUS', empty:'NO IMAGES', delq:'DELETE IMAGE?', yes:'YES', no:'NO', deleted:'DELETED',
+ powerHint:'PRESS POWER', sensor:'SENSOR START', processing:'PROCESSING', saved:'SAVED', rotate:'LANDSCAPE', person:'PERSON', object:'OBJECT', seek:'FOCUSING', nofocus:'NO FOCUS', live:'LIVE MODE', noUW:'0.5X UNAVAILABLE', frontCam:'FRONT CAMERA', backCam:'REAR CAMERA', liveOn:'LIVE ON', liveOff:'LIVE OFF', noLive:'LIVE UNSUPPORTED', saveLive:'SAVE LIVE CLIP', holdLive:'HOLD PHOTO: LIVE', empty:'NO IMAGES', delq:'DELETE IMAGE?', yes:'YES', no:'NO', deleted:'DELETED',
  noCam:'NO CAMERA', denied:'PERMISSION DENIED', insecure:'HTTPS REQUIRED', noCamHelp:'SET: RETRY\nMENU: IMPORT PHOTO\nDISP: TEST SCENE', test:'TEST SCENE', imported:'IMPORTED',
  noVideo:'VIDEO UNSUPPORTED', noMic:'NO MICROPHONE', share:'SHARE', photos:'SAVE TO PHOTOS', pickImg:'TAP SAVE IMAGE', pickVid:'TAP SAVE VIDEO', fileOut:'FILE DELIVERED', playMenu:'GALLERY', export:'SAVE FILE', info:'INFORMATION', del:'DELETE', thumbs:'THUMBNAILS', playMenu:'PLAYBACK', noShare:'USE SAVE FILE', noStore:'NO STORAGE', full:'MEMORY FULL', sim:'SIMULATED', zoom:'DIGITAL ZOOM', help:'▲▼ SELECT  < > CHANGE  MENU EXIT'
 };
@@ -336,6 +354,8 @@ RC.ICON = {
  gallery: px(['#########','#.....#.#','#.......#','#...#...#','#..###..#','#.#####.#','#########']),
  trash: px(['..###..','#######','.#.#.#.','.#.#.#.','.#.#.#.','.#.#.#.','.#####.']),
  power: px(['...#...','.#.#.#.','#..#..#','#..#..#','#.....#','.#...#.','..###..']),
+ flip: px(['..#####..','.#.....#.','###....#.','.#......#','#......#.','.#....###','.#.....#.','..#####..']),
+ rotate: px(['..####...','.#....#.#','#......##','#.....###','#........','#........','.#....#..','..####...']),
  card: px(['.#####','#.#.##','######','######','######','######']),
  camera: px(['..###....','#########','#..###..#','#.#...#.#','#..###..#','#########'])
 };
@@ -391,7 +411,8 @@ RC.store = {
   async put(it) {
     if (!db) { mem.set(it.id, it); return; }
     /* ArrayBuffer evita falhas do Safari ao guardar Blob */
-    const rec = {...it, buf: await it.blob.arrayBuffer(), type: it.blob.type}; delete rec.blob;
+    const rec = {...it, buf: await it.blob.arrayBuffer(), type: it.blob.type}; delete rec.blob; delete rec.liveBuf;
+    if (it.live) { rec.liveBuf = await it.live.arrayBuffer(); rec.liveType = it.live.type; } delete rec.live;
     await new Promise((ok, no) => { const t = db.transaction('media','readwrite'); t.objectStore('media').put(rec);
       t.oncomplete = ok; t.onerror = t.onabort = () => no(t.error); });
   },
@@ -400,6 +421,7 @@ RC.store = {
     if (!db) return mem.get(id);
     const r = await req(this.tx('readonly').get(id));
     if (r) r.blob = new Blob([r.buf], {type:r.type});
+    if (r?.liveBuf) r.live = new Blob([r.liveBuf], {type:r.liveType});
     return r;
   },
   async del(id) { if (!db) { mem.delete(id); return; } await req(this.tx('readwrite').delete(id)); }
@@ -539,12 +561,42 @@ async function startCamera() {
   if (!window.isSecureContext) { C.err = 'insecure'; return render(); }
   if (!navigator.mediaDevices?.getUserMedia) { C.err = 'noCam'; return render(); }
   try {
-    const s = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:S.facing}, width:{ideal:1920}, height:{ideal:1440}}, audio:false});
+    const size = {width:{ideal:1920}, height:{ideal:1440}};
+    const useUW = C.lens === 'uw' && S.facing === 'environment' && C.uwId;
+    const s = await navigator.mediaDevices.getUserMedia({video: useUW ? {deviceId:{exact:C.uwId}, ...size} : {facingMode:{ideal:S.facing}, ...size}, audio:false});
     if (ep !== C.epoch || !C.on || document.hidden) { s.getTracks().forEach(t=>t.stop()); return; }
     C.stream = s; video.srcObject = s; await video.play(); C.source = 'camera';
+    const tr = s.getVideoTracks()[0];
+    try { if (tr.getCapabilities?.().focusMode?.includes('continuous')) await tr.applyConstraints({advanced:[{focusMode:'continuous'}]}); } catch (e) {}
+    try { const ds = await navigator.mediaDevices.enumerateDevices();
+      C.uwId = ds.find(d => d.kind === 'videoinput' && /ultra|0[.,]5/i.test(d.label) && !/front/i.test(d.label))?.deviceId || null; } catch (e) {}
     s.getVideoTracks()[0].addEventListener('ended', () => { if (C.stream === s) { C.err='noCam'; C.source=null; render(); } });
-  } catch (e) { if (ep !== C.epoch) return; C.err = e.name === 'NotAllowedError' ? 'denied' : 'noCam'; }
+  } catch (e) { if (ep !== C.epoch) return; if (C.lens === 'uw') { C.lens = 'wide'; return startCamera(); } C.err = e.name === 'NotAllowedError' ? 'denied' : 'noCam'; }
   render();
+}
+const zoomX = () => C.zoom * (C.lens === 'uw' ? .5 : 1);
+/* 0,5–1x usa a lente ultra-angular (se o Safari liberar); a partir de 1x, a principal */
+const minZoom = () => C.uwId && S.facing === 'environment' && C.source === 'camera' ? .5 : 1;
+let lensT = null;
+function setZoom(v) {
+  v = Math.min(4, Math.max(minZoom(), v)); if (Math.abs(v-1) < .07) v = 1;
+  const want = v < 1 ? 'uw' : 'wide', old = zoomX();
+  clearTimeout(lensT);
+  if (want === C.lens) C.zoom = want === 'uw' ? v/.5 : v;
+  else { C.zoom = want === 'wide' ? 2 : 1; /* mostra 1x enquanto a lente troca */
+    lensT = setTimeout(() => { if (!C.on || C.ui !== 'shoot' || C.busy) return; C.lens = want; C.zoom = want === 'uw' ? v/.5 : v; startCamera(); render(); }, 220); }
+  C.zv = v; if (Math.abs(v-old) > .001) { RC.sound('zoom'); render(); }
+}
+const zoomValue = () => C.zv ?? zoomX();
+function syncWheel() {
+  const v = C.zv ?? zoomX(), w = $('wheel'); $('drum').style.setProperty('--v', Math.log2(v));
+  w.setAttribute('aria-valuenow', v.toFixed(2)); w.classList.toggle('nouw', minZoom() === 1);
+}
+function flip() {
+  if (!C.on) return; if (C.rec) stopRec();
+  S.facing = S.facing === 'user' ? 'environment' : 'user'; C.lens = 'wide'; C.zoom = 1; C.zv = null; clearTimeout(lensT); C.focus = null; RC.save();
+  if (C.ui !== 'shoot') { freeURL(); C.ui = 'shoot'; }
+  msg(S.facing === 'user' ? 'frontCam' : 'backCam', 1200); startCamera();
 }
 /* com a horizontal forçada o aparelho fica deitado: o quadro da câmera é girado para ficar em pé */
 const turn = document.createElement('canvas'), tx = turn.getContext('2d');
@@ -566,7 +618,7 @@ function layout() {
   cam.style.setProperty('--k', k); cam.style.setProperty('--bz', Math.min(W - 290*k - 24, (H-58)*4/3)+'px');
 }
 addEventListener('resize', layout); addEventListener('orientationchange', () => setTimeout(layout, 300));
-function useStill(canvas, kind) { stopStream(); C.epoch++; C.still = canvas; C.source = kind; C.err = null; render(); }
+function useStill(canvas, kind) { C.zv = null; C.lens = 'wide'; C.zoom = 1; stopStream(); C.epoch++; C.still = canvas; C.source = kind; C.err = null; render(); }
 
 /* ---------- parâmetros do processamento ---------- */
 const aspect = () => ({'4:3':4/3,'3:2':3/2,'16:9':16/9,'1:1':1}[S.format]);
@@ -608,7 +660,9 @@ function loop(t) {
   const a = aspect(), W = 640, H = Math.round(W/a);
   if (view.width !== W || view.height !== H) { view.width = W; view.height = H; fit(); }
   fx.render(src, params(src, false));
-  if (C.rec) drawRec();
+  const wantLive = S.live && S.mode !== 'video' && C.ui === 'shoot';
+  if (C.rec || wantLive) drawRec();
+  if (wantLive) liveStart(); else if (liveT) liveStop();
 }
 function fit() { view.dataset.wide = view.width/view.height >= 4/3 ? '1' : '0'; }
 
@@ -625,10 +679,10 @@ function hud() {
   if (S.disp === 1) return af + `<div class="tl">${I[m]}</div><div class="tr">${RC.batt(C.batt)}</div>` + (C.rec?recTag():'');
   const fl = flashFires() ? I.flash : S.flash === 'off' ? I.noflash : '';
   return grid + af + `
-  <div class="tl">${I[m]}<b>${T('modes')[m]}</b>${m!=='video'?fl:''}${m==='timer'?I.timer+S.timer+'s':''}</div>
+  <div class="tl">${I[m]}<b>${T('modes')[m]}</b>${m!=='video'?fl:''}${m==='timer'?I.timer+S.timer+'s':''}${S.live&&m!=='video'?'<b>LIVE</b>':''}</div>
   <div class="tr"><span>${m==='video'?'VGA':r[2]}</span><i class="q">${p.quality==='fine'?'***':p.quality==='normal'?'**':'*'}</i><span>[${pad(remaining())}]</span>${I.card}${RC.batt(C.batt)}</div>
   <div class="ml">${['portrait','macro'].includes(m)?`<span>${T('sim')}</span>`:''}<span>ISO ${isoValue()}</span><span>EV ${p.ev>0?'+':''}${p.ev.toFixed(1)}</span><span>WB ${p.wb==='auto'?'AUTO':T(p.wb)}</span></div>
-  <div class="zoom ${C.zoom>1.01?'':'dim'}"><em>W</em><u><s style="left:${(C.zoom-1)/3*100}%"></s></u><em>T</em> x${C.zoom.toFixed(1)}</div>
+  <div class="zoom ${C.zoom>1.01?'':'dim'}"><em>W</em><u><s style="left:${(C.zoom-1)/3*100}%"></s></u><em>T</em> x${zoomX().toFixed(1)}</div>
   <div class="bl">${p.name}${C.source==='test'?'<br>'+T('test'):C.source==='import'?'<br>'+T('imported'):''}</div>
   <div class="br">${S.datetime?fmtDate(new Date()):''}</div>` + (C.rec?recTag():'');
 }
@@ -641,6 +695,7 @@ const num = (key, min, max, st, name) => ({label:name||key, val:()=>{ const v=RC
 const G = () => S;
 function mainMenu() { return [
   cyc(G,'profile',Object.keys(RC.PROFILES),'profile',v=>S.profiles[v].name),
+  {label:'live', val:()=>T(S.live?'on':'off'), step:()=>{ S.live=!S.live; if (!S.live) liveStop(); }},
   cyc(RC.P,'res',Object.keys(RC.RES),'res',v=>RC.RES[v][2]),
   cyc(RC.P,'quality',['eco','normal','fine']),
   cyc(RC.P,'iso',['auto','100','200','400','800'],'iso',v=>v==='auto'?'AUTO':v+(S.mode==='manual'?'':' (M)')),
@@ -650,7 +705,7 @@ function mainMenu() { return [
   cyc(G,'flash',['auto','on','off']), cyc(G,'timer',[2,5,10],'timer',v=>v+'s'),
   cyc(G,'format',['4:3','3:2','16:9','1:1'],'format',v=>v), onoff('datetime'), onoff('stamp'), onoff('sounds'),
   num2(), cyc(G,'lang',['pt','en']),
-  {label:'facing', val:()=>T(S.facing==='user'?'front':'back'), step:()=>{ S.facing = S.facing==='user'?'environment':'user'; startCamera(); }},
+  {label:'facing', val:()=>T(S.facing==='user'?'front':'back'), step:()=>{ S.facing = S.facing==='user'?'environment':'user'; C.lens='wide'; C.zoom=1; C.zv=null; startCamera(); }},
   {label:'rotate', val:()=>T(S.rotate?'on':'off'), step:()=>{ S.rotate=!S.rotate; layout(); }},
   {label:'import', val:()=>T('run'), run:()=>$('file').click()},
   {label:'scene', val:()=>T('run'), run:()=>{ useStill(testScene(),'test'); closeMenu(); }},
@@ -659,6 +714,7 @@ function mainMenu() { return [
 function num2() { return {label:'bright', val:()=>Math.round(S.bright*100)+'%', step:d=>{ S.bright = Math.round(Math.min(1.3,Math.max(.6,S.bright+d*.1))*10)/10; }}; }
 function playMenu() { return [
   {label:'photos', val:()=>T('run'), run:()=>savePhotos()},
+  ...(C.item?.live ? [{label:'saveLive', val:()=>T('run'), run:()=>saveLive()}] : []),
   {label:'share', val:()=>T('run'), run:()=>share()}, {label:'export', val:()=>T('run'), run:()=>exportFile()},
   {label:'info', val:()=>T(C.showInfo?'on':'off'), step:()=>C.showInfo=!C.showInfo},
   {label:'thumbs', val:()=>T('run'), run:()=>{ C.ui='thumbs'; thumbs(); }}, {label:'del', val:()=>T('run'), run:()=>askDelete()}
@@ -695,6 +751,13 @@ async function doDelete() {
   await RC.store.del(C.items[C.idx]); await refreshItems(); C.idx = Math.min(C.idx, C.items.length-1); C.ui = 'play'; showItem(); msg('deleted');
 }
 const fileOf = it => new File([it.blob], `RETRO${String(it.num).padStart(4,'0')}.${it.kind==='video'?(it.blob.type.includes('mp4')?'mp4':'webm'):'jpg'}`, {type:it.blob.type});
+const liveFile = it => new File([it.live], `RETRO${String(it.num).padStart(4,'0')}_LIVE.${it.live.type.includes('mp4')?'mp4':'webm'}`, {type:it.live.type});
+async function saveLive() {
+  if (!C.item?.live) return void RC.sound('error'); const f = liveFile(C.item);
+  if (navigator.canShare?.({files:[f]})) { msg('pickVid', 2500); try { await navigator.share({files:[f]}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  if (dl) await dl.save({filename:f.name, data:f}).catch(()=>{});
+  else { const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = f.name; a.click(); setTimeout(()=>URL.revokeObjectURL(u), 4000); }
+}
 let dl = null; window.claude?.use?.('downloads').then(d => dl = d).catch(()=>{});
 async function share() {
   if (!C.item) return; const f = fileOf(C.item);
@@ -705,8 +768,9 @@ async function share() {
 async function savePhotos() {
   if (!C.item) return; const f = fileOf(C.item);
   if (!navigator.canShare?.({files:[f]})) return exportFile();
+  const lf = C.item.live && liveFile(C.item), files = lf && navigator.canShare({files:[f,lf]}) ? [f,lf] : [f];
   msg(C.item.kind === 'video' ? 'pickVid' : 'pickImg', 2500);
-  try { await navigator.share({files:[f]}); } catch (e) { if (e.name !== 'AbortError') await exportFile(); }
+  try { await navigator.share({files}); } catch (e) { if (e.name !== 'AbortError') await exportFile(); }
 }
 async function exportFile() {
   if (!C.item) return; const f = fileOf(C.item);
@@ -737,7 +801,7 @@ function render() {
   if (play || C.ui === 'thumbs') {
     if (!C.items.length) h += `<div class="err">${I.play}<b>${T('empty')}</b></div>`;
     else {
-      h += `<div class="tl">${I.play}<b>${C.idx+1}/${C.items.length}</b>${it?.kind==='video'?I.video:''}</div><div class="tr">${C.pz>1?'x'+C.pz.toFixed(1):''}${RC.batt(C.batt)}</div>`;
+      h += `<div class="tl">${I.play}<b>${C.idx+1}/${C.items.length}</b>${it?.kind==='video'?I.video:''}${it?.live?'<b>LIVE</b>':''}</div><div class="tr">${C.pz>1?'x'+C.pz.toFixed(1):''}${RC.batt(C.batt)}</div>`;
       if (it && C.showInfo && C.ui === 'play' && C.pz === 1) h += `<div class="bl">RETRO${String(it.num).padStart(4,'0')} ${it.w}x${it.h} ${Math.round(it.blob.size/1024)}KB<br>${esc(it.profile)} · ${T('modes')[it.mode]}<br>ISO ${it.iso} EV ${it.ev.toFixed(1)} x${it.zoom.toFixed(1)}${it.flash?' FLASH':''}<br>${fmtDate(new Date(it.date))}</div>`;
       if (it?.kind === 'video' && C.ui === 'play') h += `<div class="br">SET ${$('pvideo').paused?'>':'= ='}</div>`;
     }
@@ -751,17 +815,35 @@ function render() {
   if (C.ui === 'confirm') h += `<div class="dlg"><b>${I.trash} ${T('delq')}</b><div><span data-y="0" class="${C.yes?'':'sel'}">${T('no')}</span><span data-y="1" class="${C.yes?'sel':''}">${T('yes')}</span></div></div>`;
   if (C.count) h += `<div class="count">${C.count}</div>`;
   if (C.ui === 'play' && it && C.pz === 1) h += `<button class="savebtn" data-save>${T('photos')}</button>`;
+  if (C.ui === 'play' && it?.live && C.pz === 1) h += `<div class="br">${T('holdLive')}</div>`;
   if (C.msg) h += `<div class="msg">${T(C.msg)}</div>`;
   if (!RC.storeOK) h += `<div class="warn">${T('noStore')}</div>`;
-  osd.innerHTML = h;
+  osd.innerHTML = h; marks();
 }
 function apply() { $('lcd').style.setProperty('--bright', S.bright); document.documentElement.lang = S.lang === 'en' ? 'en' : 'pt-BR'; }
 
 /* ---------- foco: segurar o disparo ----------
    Análise local por nitidez, contraste de cor e tom de pele. Não é reconhecimento real de pessoas. */
-const afC = document.createElement('canvas'); afC.width = 64; afC.height = 48; const ax = afC.getContext('2d', {willReadFrequently:true});
+const afC = document.createElement('canvas'); afC.width = 96; afC.height = 72; const ax = afC.getContext('2d', {willReadFrequently:true});
+/* rosto provável: mancha de pele de proporção parecida com um rosto e com detalhes escuros dentro (olhos/boca) */
+function findFace(skin, Y, W, H) {
+  const seen = new Uint8Array(W*H); let best = null;
+  for (let s=0;s<W*H;s++) { if (!skin[s] || seen[s]) continue;
+    const q=[s]; seen[s]=1; let x0=W,x1=0,y0=H,y1=0,cnt=0,lum=0;
+    while (q.length) { const i=q.pop(), x=i%W, y=(i/W)|0; cnt++; lum+=Y[i]; x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y);
+      for (const j of [x>0?i-1:-1, x<W-1?i+1:-1, i-W, i+W]) if (j>=0 && j<W*H && skin[j] && !seen[j]) { seen[j]=1; q.push(j); } }
+    const bw=x1-x0+1, bh=y1-y0+1, ratio=bh/bw, fill=cnt/(bw*bh);
+    if (cnt < W*H*.012 || cnt > W*H*.55 || ratio < .7 || ratio > 2.1 || fill < .45) continue;
+    let dark=0; const thr=lum/cnt*.68;
+    for (let y=y0+((bh*.15)|0); y<=y1-((bh*.1)|0); y++) for (let x=x0+((bw*.12)|0); x<=x1-((bw*.12)|0); x++) if (Y[y*W+x] < thr) dark++;
+    if (dark < cnt*.012) continue;
+    const score = cnt * (1 - Math.min(.6, Math.hypot((x0+bw/2)/W-.5, (y0+bh/2)/H-.5)));
+    if (!best || score > best.score) best = {score, x:(x0+bw/2)/W, y:(y0+bh/2)/H, w:Math.max(.14,bw/W), h:Math.max(.18,bh/H), person:true};
+  }
+  return best;
+}
 function findSubject() {
-  const W = 64, H = 48; ax.drawImage(view, 0, 0, W, H); const d = ax.getImageData(0,0,W,H).data, n = W*H;
+  const W = 96, H = 72; ax.drawImage(view, 0, 0, W, H); const d = ax.getImageData(0,0,W,H).data, n = W*H;
   const Y = new Float32Array(n), sc = new Float32Array(n), skin = new Uint8Array(n); let mr=0, mg=0, mb=0;
   for (let i=0;i<n;i++) { const r=d[i*4], g=d[i*4+1], b=d[i*4+2]; mr+=r; mg+=g; mb+=b; Y[i]=.299*r+.587*g+.114*b;
     const cb=128-.169*r-.331*g+.5*b, cr=128+.5*r-.419*g-.081*b; skin[i] = cb>77&&cb<125&&cr>137&&cr<188&&Y[i]>40&&Y[i]<235 ? 1 : 0; }
@@ -774,15 +856,15 @@ function findSubject() {
   const B = new Float32Array(n);
   for (let y=3;y<H-3;y++) for (let x=3;x<W-3;x++) { let s=0; for (let j=-3;j<=3;j++) for (let k=-3;k<=3;k++) s+=sc[(y+j)*W+x+k]; B[y*W+x]=s/49; sum+=s/49; if (s/49>max) max=s/49; }
   const mean = sum/((W-6)*(H-6));
+  const face = findFace(skin, Y, W, H); if (face) return face;
   if (max < 22 || max < mean*1.35) return null;
   /* região contígua ao redor do ponto mais forte */
   let start = B.indexOf(Math.max(...B)); const seen = new Uint8Array(n), q=[start]; seen[start]=1;
   let x0=W, x1=0, y0=H, y1=0; const thr = mean + (max-mean)*.45;
   while (q.length) { const i=q.pop(), x=i%W, y=(i/W)|0; x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y);
     for (const j of [i-1,i+1,i-W,i+W]) if (j>=0 && j<n && !seen[j] && B[j]>thr) { seen[j]=1; q.push(j); } }
-  let bs=0; for (let y=y0;y<=y1;y++) for (let x=x0;x<=x1;x++) bs+=skin[y*W+x];
   const w = Math.min(.6, Math.max(.16, (x1-x0+1)/W)), h = Math.min(.7, Math.max(.2, (y1-y0+1)/H));
-  return { x: Math.min(1-w/2, Math.max(w/2, (x0+x1+1)/2/W)), y: Math.min(1-h/2, Math.max(h/2, (y0+y1+1)/2/H)), w, h, person: bs/((x1-x0+1)*(y1-y0+1)) > .25 };
+  return { x: Math.min(1-w/2, Math.max(w/2, (x0+x1+1)/2/W)), y: Math.min(1-h/2, Math.max(h/2, (y0+y1+1)/2/H)), w, h, person: false };
 }
 const box = $('focus');
 function drawFocus(t, state) {
@@ -794,11 +876,11 @@ function drawFocus(t, state) {
 const CENTER = {x:.5, y:.5, w:.3, h:.34};
 let afT = null;
 function startAF() {
-  C.af = {ticks:0, hit:null, t0:Date.now()}; C.focus = null; $('lcd').classList.add('seeking'); RC.sound('nav');
+  C.af = {ticks:0, hit:null, t0:Date.now(), point:C.tap}; C.focus = null; $('lcd').classList.add('seeking'); RC.sound('nav');
   drawFocus({x:.5,y:.5,w:.62,h:.66}, 'seek');
   afT = setInterval(() => {
     const af = C.af; if (!af) return; if (!C.on || C.ui !== 'shoot' || C.busy) return endAF(false);
-    af.ticks++; const s = findSubject();
+    af.ticks++; const s = af.point ? {...af.point} : findSubject();
     if (s) af.hit = af.hit ? {...s, x:(af.hit.x+s.x)/2, y:(af.hit.y+s.y)/2, w:(af.hit.w+s.w)/2, h:(af.hit.h+s.h)/2} : s; else if (af.ticks > 4) af.hit = null;
     if (Date.now()-af.t0 < 650) { drawFocus({x:.5+(af.ticks%2?-.12:.12), y:.5, w:.5-af.ticks*.06, h:.56-af.ticks*.06}, 'seek'); return; }
     const locked = !!af.hit; if (locked !== af.locked) { RC.sound(locked ? 'af' : 'error'); af.locked = locked; }
@@ -809,7 +891,85 @@ function endAF(take) {
   const af = C.af; if (!af) return; C.af = null; clearInterval(afT); $('lcd').classList.remove('seeking');
   if (!take) { box.hidden = true; C.focus = null; return; }
   if (!af.locked) { const s = findSubject(); C.focus = s; drawFocus(s || CENTER, s ? 'lock' : 'fail'); }
-  shoot(true).finally(() => { if (!C.af) { box.hidden = true; C.focus = null; } });
+  shoot(true).finally(() => { if (!C.af) { box.hidden = true; C.focus = C.tap = null; } });
+}
+
+/* toque no visor: escolhe onde focar (vale para a próxima foto) */
+let tapT = null;
+function tapFocus(e) {
+  if (!C.on || C.booting || C.busy || C.ui !== 'shoot' || C.err) return;
+  const r = view.getBoundingClientRect(); if (!r.width || !r.height) return;
+  let u = (e.clientX - r.left)/r.width, v = (e.clientY - r.top)/r.height;
+  if (C.rot) [u, v] = [v, 1-u];
+  const a = view.width/view.height, fw = a >= 4/3 ? 1 : a/(4/3), fh = a >= 4/3 ? (4/3)/a : 1;
+  u = (u - (1-fw)/2)/fw; v = (v - (1-fh)/2)/fh; if (u<0||u>1||v<0||v>1) return;
+  C.tap = {x:Math.min(.9,Math.max(.1,u)), y:Math.min(.86,Math.max(.14,v)), w:.2, h:.26, person:false, tap:true};
+  C.focus = C.tap; drawFocus(C.tap, 'lock'); RC.sound('af'); clearTimeout(tapT);
+  tapT = setTimeout(() => { if (!C.af && !C.busy) { box.hidden = true; C.focus = C.tap = null; } }, 6000);
+}
+$('lcd').addEventListener('pointerdown', e => { if (!e.target.closest('[data-a],.menu,.dlg,.savebtn')) { if (C.ui === 'play' && C.item?.live && C.pz === 1) playLive(); else tapFocus(e); } });
+
+/* quadro mais nítido: compara alguns quadros na área focada e fica com o melhor */
+const shC = document.createElement('canvas'); shC.width = shC.height = 64; const shx = shC.getContext('2d', {willReadFrequently:true});
+function sharpness(c, f) {
+  const sx = Math.min(.6, Math.max(0, (f?.x ?? .5)-.2))*c.width, sy = Math.min(.6, Math.max(0, (f?.y ?? .5)-.2))*c.height;
+  shx.drawImage(c, sx, sy, c.width*.4, c.height*.4, 0, 0, 64, 64); const d = shx.getImageData(0,0,64,64).data; let s = 0;
+  for (let y=1;y<63;y++) for (let x=1;x<63;x++) { const i=(y*64+x)*4+1, l = 4*d[i]-d[i-4]-d[i+4]-d[i-256]-d[i+256]; s += l*l; }
+  return s;
+}
+const cand = document.createElement('canvas'), cx2 = cand.getContext('2d');
+async function pickSharpest() {
+  let best = sharpness(work, C.focus);
+  for (let i=0;i<4;i++) { await sleep(55); const s = srcEl(4096); if (!s) break;
+    cand.width = work.width; cand.height = work.height; cx2.drawImage(s,0,0,cand.width,cand.height);
+    const v = sharpness(cand, C.focus); if (v > best) { best = v; wx.drawImage(cand,0,0); } }
+  cand.width = cand.height = 0;
+}
+
+/* ---------- LIVE: clipe curto antes e depois do disparo (dois gravadores alternados, sem áudio) ---------- */
+let recs = [], liveT = null, liveStream = null;
+const liveType = () => window.MediaRecorder && ['video/mp4','video/webm;codecs=vp8','video/webm'].find(t => MediaRecorder.isTypeSupported(t));
+function liveNew() {
+  const mr = new MediaRecorder(liveStream, {mimeType:liveType(), videoBitsPerSecond:1200000}), r = {mr, chunks:[], t:Date.now(), busy:false};
+  mr.ondataavailable = e => e.data.size && r.chunks.push(e.data); mr.start(); recs.push(r);
+}
+function liveStart() {
+  if (liveT) return;
+  if (!liveType() || !recC.captureStream) { S.live = false; RC.save(); marks(); RC.sound('error'); return msg('noLive', 2200); }
+  try { drawRec(); liveStream = recC.captureStream(20); liveNew();
+    liveT = setInterval(() => { liveNew(); const free = recs.filter(r => !r.busy); while (free.length > 2) { const r = free.shift(); recs.splice(recs.indexOf(r),1); r.mr.ondataavailable = null; r.mr.stop(); } }, 1500);
+  } catch (e) { liveStop(); S.live = false; marks(); msg('noLive', 2200); }
+}
+function liveStop() {
+  clearInterval(liveT); liveT = null;
+  for (const r of recs) if (!r.busy && r.mr.state !== 'inactive') { r.mr.ondataavailable = null; r.mr.stop(); }
+  recs = recs.filter(r => r.busy);
+}
+function liveGrab() {
+  const r = recs.find(x => !x.busy); if (!r) return null; r.busy = true;
+  return new Promise(ok => {
+    r.mr.onstop = () => { recs.splice(recs.indexOf(r),1); ok(r.chunks.length ? new Blob(r.chunks, {type:r.mr.mimeType || liveType()}) : null); };
+    setTimeout(() => { if (r.mr.state !== 'inactive') r.mr.stop(); else ok(null); }, 1600);
+  });
+}
+function playLive() {
+  if (!C.item?.live) return; const v = $('pvideo'); freeLive(); C.liveURL = URL.createObjectURL(C.item.live);
+  v.muted = true; v.src = C.liveURL; v.hidden = false; $('pimg').hidden = true; v.play().catch(()=>stopLive());
+}
+function freeLive() { if (C.liveURL) URL.revokeObjectURL(C.liveURL); C.liveURL = null; }
+function stopLive() { if (!C.liveURL) return; const v = $('pvideo'); v.pause(); v.removeAttribute('src'); v.load(); v.muted = false; freeLive(); render(); }
+['pointerup','pointercancel'].forEach(n => addEventListener(n, stopLive));
+const marks = () => { document.querySelector('[data-a=live]').classList.toggle('lit', S.live); document.querySelector('[data-a=rotate]').classList.toggle('lit', S.rotate); document.querySelector('[data-a=flip]').classList.toggle('lit', S.facing==='user'); syncWheel(); };
+
+/* girar o seletor de zoom */
+{ const w = $('wheel'); let g = null;
+  const pos = e => C.rot ? e.clientY : e.clientX;
+  w.addEventListener('pointerdown', e => { if (!C.on || C.booting || C.busy) return; e.preventDefault(); w.setPointerCapture?.(e.pointerId); g = {p:pos(e), v:Math.log2(zoomValue()), acc:0, last:pos(e)}; });
+  w.addEventListener('pointermove', e => { if (!g) return; const p = pos(e);
+    if (C.ui === 'shoot') setZoom(Math.pow(2, g.v + (g.p - p)/46));
+    else { g.acc += g.last - p; if (Math.abs(g.acc) > 30) { zoom(Math.sign(g.acc)); g.acc = 0; } }
+    g.last = p; });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(n => w.addEventListener(n, () => g = null));
 }
 
 /* ---------- captura ---------- */
@@ -819,11 +979,12 @@ function thumbOf(c) { const t = document.createElement('canvas'); t.width = 160;
   const k = Math.max(160/c.width, 120/c.height); x.drawImage(c, (160-c.width*k)/2, (120-c.height*k)/2, c.width*k, c.height*k); return t.toDataURL('image/jpeg', .7); }
 async function saveMedia(blob, kind, thumb, w, h, meta) {
   const num = ++S.counter; RC.save();
-  try { await RC.store.put({id: Date.now(), num, kind, blob, thumb, w, h, date: Date.now(), ...meta}); }
+  const id = Date.now();
+  try { await RC.store.put({id, num, kind, blob, thumb, w, h, date: Date.now(), ...meta}); }
   catch (e) { RC.sound('error'); msg('full', 2500); return false; }
-  await refreshItems(); return true;
+  await refreshItems(); return id;
 }
-const meta = flash => ({profile:RC.P().name, mode:S.mode, iso:isoValue(), ev:RC.P().ev, zoom:C.zoom, flash});
+const meta = flash => ({profile:RC.P().name, mode:S.mode, iso:isoValue(), ev:RC.P().ev, zoom:zoomX(), flash});
 async function shoot(focused) {
   if (C.busy || C.count) { if (C.count) C.cancel = true; return; }
   if (!srcEl()) { RC.sound('error'); return; }
@@ -849,6 +1010,8 @@ async function shoot(focused) {
       for (let i=1;i<10;i++) { await sleep(60); const s = srcEl(4096); if (!s) break; wx.globalAlpha = 1/(i+1); wx.drawImage(s,0,0,work.width,work.height); }
       wx.globalAlpha = 1;
     }
+    if (S.mode !== 'night' && !flash) await pickSharpest();
+    const clip = S.live && liveT ? liveGrab() : null;
     RC.sound('shutter'); $('screenflash').classList.remove('on');
     $('shutterfx').classList.remove('go'); void $('shutterfx').offsetWidth; $('shutterfx').classList.add('go');
     msg('processing', 8000); await sleep(60);
@@ -861,6 +1024,7 @@ async function shoot(focused) {
     if (S.stamp) RC.dateStamp(ox, W, H, new Date());
     const blob = await toBlob(out, RC.QUALITY[p.quality]);
     const ok = await saveMedia(blob, 'photo', thumbOf(out), W, H, meta(flash));
+    if (ok && clip) { const id = ok; clip.then(async live => { if (!live) return; const it = await RC.store.get(id); if (!it) return; it.live = live; await RC.store.put(it); if (C.item?.id === id) C.item.live = live; render(); }).catch(()=>msg('full', 2500)); }
     if (ok) { /* revisão rápida */
       const u = URL.createObjectURL(blob); $('review').src = u; $('review').hidden = false; msg('saved', 900); await sleep(900); $('review').hidden = true; URL.revokeObjectURL(u);
     }
@@ -896,11 +1060,11 @@ setInterval(() => { if (!C.on) { C.batt = Math.min(1, C.batt+.02); return; } C.b
 /* ---------- energia ---------- */
 async function power() {
   if (C.on) {
-    endAF(false); $('focus').hidden = true; stopRec(); C.on = false; C.booting = false; C.cancel = true; C.count = 0; C.epoch++; stopStream(); freeURL(); RC.sound('off');
+    endAF(false); liveStop(); C.tap = C.focus = null; C.lens = 'wide'; C.zv = null; clearTimeout(lensT); $('focus').hidden = true; stopRec(); C.on = false; C.booting = false; C.cancel = true; C.count = 0; C.epoch++; stopStream(); freeURL(); RC.sound('off');
     cam.classList.remove('on'); $('lcd').className = 'off'; osd.innerHTML = ''; view.hidden = true; $('pimg').hidden = $('pvideo').hidden = $('thumbs').hidden = $('review').hidden = true; $('boot').hidden = true;
     return;
   }
-  RC.audioUnlock(); C.on = true; C.booting = true; C.ui = 'shoot'; C.zoom = 1; C.err = null; C.msg = ''; const ep = ++C.epoch;
+  RC.audioUnlock(); C.on = true; C.booting = true; C.ui = 'shoot'; C.zoom = 1; C.zv = null; C.err = null; C.msg = ''; const ep = ++C.epoch;
   cam.classList.add('on'); $('lcd').className = 'lit'; $('boot').hidden = false; $('boot').className = ''; view.hidden = true; osd.innerHTML = '';
   await sleep(300); if (ep !== C.epoch) return; $('boot').className = 'logo'; RC.sound('on');
   await sleep(850); if (ep !== C.epoch) return; $('boot').className = 'logo sensor'; $('bootmsg').textContent = T('sensor');
@@ -927,7 +1091,7 @@ function zoom(d) {
   if (C.ui === 'play') { if (d < 0 && C.pz === 1) { if (C.items.length) { C.ui = 'thumbs'; thumbs(); RC.sound('nav'); } return; } return playZoom(C.pz + d*.5); }
   if (C.ui === 'thumbs') { if (d > 0) { C.ui = 'play'; showItem(); } return; }
   if (C.ui !== 'shoot') return;
-  const z = Math.min(4, Math.max(1, C.zoom + d*.2)); if (z !== C.zoom) { C.zoom = z; RC.sound('zoom'); render(); }
+  const v = zoomValue(); setZoom(v + d*(v + d*.01 < 1 ? .25 : .2));
 }
 function dir(k) {
   if (C.ui === 'menu') {
@@ -962,6 +1126,8 @@ function set() {
 }
 function press(a) {
   if (a === 'power') return void power();
+  if (a === 'flip') return flip();
+  if (a === 'live') { S.live = !S.live; RC.save(); if (!S.live) liveStop(); RC.sound('nav'); marks(); if (C.on) msg(S.live ? 'liveOn' : 'liveOff', 1100); return; }
   if (a === 'rotate') { S.rotate = !S.rotate; RC.save(); layout(); RC.sound('nav'); return render(); }
   if (a.startsWith('mode:')) return setMode(a.slice(5));
   if (a === 'dial') return setMode(RC.MODES[(RC.MODES.indexOf(S.mode)+1)%RC.MODES.length]);
@@ -1021,14 +1187,15 @@ $('file').addEventListener('change', async e => {
 $('pvideo').addEventListener('ended', () => render());
 document.addEventListener('visibilitychange', () => {
   if (!C.on) return;
-  if (document.hidden) { stopRec(); C.cancel = true; C.epoch++; stopStream(); $('pvideo').pause(); }
+  if (document.hidden) { liveStop(); stopRec(); C.cancel = true; C.epoch++; stopStream(); $('pvideo').pause(); }
   else if (C.source === 'camera' || !C.source) startCamera();
 });
 
 /* ---------- início ---------- */
 $('dialface').innerHTML = RC.MODES.map((m,i)=>`<button class="pos" style="--i:${i}" data-a="mode:${m}" aria-label="${m}">${I[m]}</button>`).join('');
+$('drum').innerHTML = [.5,1,2,3,4].map(z=>`<span style="--z:${Math.log2(z)}">${String(z).replace('.',',')}</span>`).join('');
 document.querySelectorAll('[data-icon]').forEach(e => e.innerHTML = I[e.dataset.icon]);
-apply(); setDial(); layout(); view.hidden = true;
+apply(); setDial(); layout(); marks(); view.hidden = true;
 RC.store.open().then(refreshItems);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http') && document.querySelector('link[rel=manifest]')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 requestAnimationFrame(loop);
