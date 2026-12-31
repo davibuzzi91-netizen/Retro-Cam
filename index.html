@@ -72,7 +72,7 @@ label{display:block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#
 #lcd.off #hint{display:grid}
 #grain{inset:0;pointer-events:none;z-index:9;
  background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,40,40,.035) 0 1px,rgba(40,255,40,.03) 1px 2px,rgba(40,80,255,.04) 2px 3px),linear-gradient(128deg,rgba(255,255,255,.11),rgba(255,255,255,0) 38%)}
-#osd{inset:0;z-index:4;text-shadow:1px 1px 0 #000,-1px 0 0 rgba(0,0,0,.7),0 -1px 0 rgba(0,0,0,.6)}
+#osd{inset:0;z-index:4;pointer-events:none;text-shadow:1px 1px 0 #000,-1px 0 0 rgba(0,0,0,.7),0 -1px 0 rgba(0,0,0,.6)}
 #osd svg{filter:drop-shadow(1px 1px 0 #000)}
 #osd>div:not(.menu){position:absolute}
 .tl{left:7px;top:6px;display:flex;gap:7px;align-items:center;font-size:12px}.tl b{font-weight:400}
@@ -183,6 +183,9 @@ label{display:block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#
 .land .right .rocker{grid-column:1}.land .right>label{grid-column:1;grid-row:2;align-self:start;margin:0}
 .land .right .dpad{grid-column:2;grid-row:1/4}.land .right .pair{grid-column:1;gap:14px}
 .land :is(.knurl,.dpad){zoom:.92}
+/* salvar no Fotos */
+#osd .menu,#osd .dlg,#osd .savebtn{pointer-events:auto}
+#osd .savebtn{position:absolute;left:50%;top:26px;transform:translateX(-50%);font-family:RetroPix,monospace;font-size:11px;color:#111;background:var(--amber);border:1px solid #000;box-shadow:0 0 0 1px #fff;padding:6px 10px;white-space:nowrap;text-shadow:none}
 /* foco */
 .turn{font-size:8px;font-weight:700;letter-spacing:.18em;color:#cfd3d8;padding:3px 8px;border-radius:4px;background:#24272b;box-shadow:inset 0 1px 0 #52575e,0 1px 2px #000}
 .turn.down{box-shadow:inset 0 2px 4px #000}
@@ -246,7 +249,7 @@ label{display:block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#
         <button class="chrome set" data-a="set">SET<br>OK</button>
       </div>
       <div class="pair">
-        <div><button class="chrome round" data-a="play" aria-label="Reprodução"><span data-icon="play"></span></button><label>PLAY</label></div>
+        <div><button class="chrome round" data-a="play" aria-label="Galeria"><span data-icon="gallery"></span></button><label>GALERIA</label></div>
         <div><button class="chrome round" data-a="del" aria-label="Excluir"><span data-icon="trash"></span></button><label>DEL</label></div>
       </div>
     </div>
@@ -297,21 +300,21 @@ RC.save = () => { try { localStorage.setItem('retrocam', JSON.stringify(RC.S)); 
 RC.P = () => RC.S.profiles[RC.S.profile];
 
 const PT = {
- modes:{auto:'AUTO',manual:'MANUAL',portrait:'RETRATO',landscape:'PAISAGEM',night:'NOTURNO',macro:'MACRO',timer:'TIMER',flash:'FLASH',video:'FILME',play:'PLAY'},
+ modes:{auto:'AUTO',manual:'MANUAL',portrait:'RETRATO',landscape:'PAISAGEM',night:'NOTURNO',macro:'MACRO',timer:'TIMER',flash:'FLASH',video:'FILME',play:'GALERIA'},
  menu:'MENU', profile:'PERFIL', res:'RESOLUÇÃO', quality:'QUALIDADE', iso:'ISO', ev:'EXPOSIÇÃO', wb:'BALANÇO BR.', sat:'SATURAÇÃO', sharp:'NITIDEZ', grain:'GRANULAÇÃO', vignette:'VINHETA', flash:'FLASH', timer:'TIMER', datetime:'DATA/HORA', sounds:'SONS', bright:'BRILHO LCD', format:'FORMATO', stamp:'MARCA DATA', lang:'IDIOMA', facing:'CÂMERA', import:'IMPORTAR FOTO', scene:'CENA DE TESTE', reset:'RESTAURAR PERFIL',
  on:'LIG', off:'DESL', auto:'AUTO', back:'TRASEIRA', front:'FRONTAL', eco:'ECONÔMICA', normal:'NORMAL', fine:'FINA',
  daylight:'LUZ DIA', cloudy:'NUBLADO', tungsten:'TUNGST.', fluor:'FLUORESC.', run:'OK >', pt:'PORTUGUÊS', en:'ENGLISH',
  powerHint:'APERTE POWER', sensor:'INICIANDO SENSOR', processing:'PROCESSANDO', saved:'SALVA', empty:'SEM IMAGENS', delq:'EXCLUIR IMAGEM?', yes:'SIM', no:'NÃO', deleted:'EXCLUÍDA',
  rotate:'HORIZONTAL', person:'PESSOA', object:'OBJETO', seek:'FOCANDO', nofocus:'SEM FOCO', noCam:'CÂMERA INDISPONÍVEL', denied:'PERMISSÃO NEGADA', insecure:'PRECISA DE HTTPS', noCamHelp:'SET: TENTAR DE NOVO\nMENU: IMPORTAR FOTO\nDISP: CENA DE TESTE', test:'CENA DE TESTE', imported:'IMPORTADA',
- noVideo:'VÍDEO NÃO SUPORTADO', noMic:'SEM MICROFONE', rec:'REC', share:'COMPARTILHAR', export:'SALVAR ARQUIVO', info:'INFORMAÇÕES', del:'EXCLUIR', thumbs:'MINIATURAS', playMenu:'REPRODUÇÃO', noShare:'USE SALVAR ARQUIVO', noStore:'SEM ARMAZENAMENTO', full:'MEMÓRIA CHEIA', sim:'SIMULADO', zoom:'ZOOM DIGITAL', help:'▲▼ ESCOLHE  < > MUDA  MENU SAI'
+ noVideo:'VÍDEO NÃO SUPORTADO', noMic:'SEM MICROFONE', rec:'REC', share:'COMPARTILHAR', export:'SALVAR ARQUIVO', info:'INFORMAÇÕES', del:'EXCLUIR', thumbs:'MINIATURAS', playMenu:'GALERIA', photos:'SALVAR NO FOTOS', pickImg:'TOQUE EM SALVAR IMAGEM', pickVid:'TOQUE EM SALVAR VÍDEO', fileOut:'ARQUIVO ENTREGUE',  noShare:'USE SALVAR ARQUIVO', noStore:'SEM ARMAZENAMENTO', full:'MEMÓRIA CHEIA', sim:'SIMULADO', zoom:'ZOOM DIGITAL', help:'▲▼ ESCOLHE  < > MUDA  MENU SAI'
 };
 const EN = {...PT,
- modes:{auto:'AUTO',manual:'MANUAL',portrait:'PORTRAIT',landscape:'SCENERY',night:'NIGHT',macro:'MACRO',timer:'TIMER',flash:'FLASH',video:'MOVIE',play:'PLAY'},
+ modes:{auto:'AUTO',manual:'MANUAL',portrait:'PORTRAIT',landscape:'SCENERY',night:'NIGHT',macro:'MACRO',timer:'TIMER',flash:'FLASH',video:'MOVIE',play:'GALLERY'},
  profile:'PROFILE', res:'IMAGE SIZE', quality:'QUALITY', ev:'EXPOSURE', wb:'WHITE BAL.', sat:'SATURATION', sharp:'SHARPNESS', grain:'GRAIN', vignette:'VIGNETTE', datetime:'DATE/TIME', sounds:'SOUNDS', bright:'LCD BRIGHT', format:'ASPECT', stamp:'DATE STAMP', lang:'LANGUAGE', facing:'CAMERA', import:'IMPORT PHOTO', scene:'TEST SCENE', reset:'RESET PROFILE',
  on:'ON', off:'OFF', back:'REAR', front:'FRONT', eco:'ECONOMY', fine:'FINE', daylight:'DAYLIGHT', cloudy:'CLOUDY', fluor:'FLUORESC.',
  powerHint:'PRESS POWER', sensor:'SENSOR START', processing:'PROCESSING', saved:'SAVED', rotate:'LANDSCAPE', person:'PERSON', object:'OBJECT', seek:'FOCUSING', nofocus:'NO FOCUS', empty:'NO IMAGES', delq:'DELETE IMAGE?', yes:'YES', no:'NO', deleted:'DELETED',
  noCam:'NO CAMERA', denied:'PERMISSION DENIED', insecure:'HTTPS REQUIRED', noCamHelp:'SET: RETRY\nMENU: IMPORT PHOTO\nDISP: TEST SCENE', test:'TEST SCENE', imported:'IMPORTED',
- noVideo:'VIDEO UNSUPPORTED', noMic:'NO MICROPHONE', share:'SHARE', export:'SAVE FILE', info:'INFORMATION', del:'DELETE', thumbs:'THUMBNAILS', playMenu:'PLAYBACK', noShare:'USE SAVE FILE', noStore:'NO STORAGE', full:'MEMORY FULL', sim:'SIMULATED', zoom:'DIGITAL ZOOM', help:'▲▼ SELECT  < > CHANGE  MENU EXIT'
+ noVideo:'VIDEO UNSUPPORTED', noMic:'NO MICROPHONE', share:'SHARE', photos:'SAVE TO PHOTOS', pickImg:'TAP SAVE IMAGE', pickVid:'TAP SAVE VIDEO', fileOut:'FILE DELIVERED', playMenu:'GALLERY', export:'SAVE FILE', info:'INFORMATION', del:'DELETE', thumbs:'THUMBNAILS', playMenu:'PLAYBACK', noShare:'USE SAVE FILE', noStore:'NO STORAGE', full:'MEMORY FULL', sim:'SIMULATED', zoom:'DIGITAL ZOOM', help:'▲▼ SELECT  < > CHANGE  MENU EXIT'
 };
 RC.T = k => (RC.S.lang === 'en' ? EN : PT)[k] ?? k;
 
@@ -329,7 +332,8 @@ RC.ICON = {
  flash: px(['...###','..###.','.###..','######','..###.','.##...','.#....']),
  noflash: px(['#..###','.####.','.###..','######','..###.','.##.#.','.#...#']),
  video: px(['.##.##..','#..#..#.','.##.##..','######.#','#....###','#....###','######.#']),
- play: px(['#.....','###...','#####.','######','#####.','###...','#.....']),
+ play: px(['#########','#.....#.#','#.......#','#...#...#','#..###..#','#.#####.#','#########']),
+ gallery: px(['#########','#.....#.#','#.......#','#...#...#','#..###..#','#.#####.#','#########']),
  trash: px(['..###..','#######','.#.#.#.','.#.#.#.','.#.#.#.','.#.#.#.','.#####.']),
  power: px(['...#...','.#.#.#.','#..#..#','#..#..#','#.....#','.#...#.','..###..']),
  card: px(['.#####','#.#.##','######','######','######','######']),
@@ -597,7 +601,7 @@ const meter = document.createElement('canvas'); meter.width = 16; meter.height =
 let last = 0, frame = 0;
 function loop(t) {
   requestAnimationFrame(loop);
-  if (!C.on || C.booting || C.busy || document.hidden || C.ui === 'play' || C.err) return;
+  if (!C.on || C.booting || C.busy || document.hidden || C.ui === 'play' || C.ui === 'thumbs' || (C.from === 'play' && C.ui !== 'shoot') || C.err) return;
   if (t - last < 40) return; last = t;
   const src = srcEl(); if (!src) return;
   if (frame++ % 12 === 0) { mx.drawImage(src,0,0,16,12); const d = mx.getImageData(0,0,16,12).data; let s=0; for (let i=0;i<d.length;i+=4) s += d[i]*.299+d[i+1]*.587+d[i+2]*.114; C.lum = s/192/255; if (frame%48===1) render(); }
@@ -654,6 +658,7 @@ function mainMenu() { return [
 ]; }
 function num2() { return {label:'bright', val:()=>Math.round(S.bright*100)+'%', step:d=>{ S.bright = Math.round(Math.min(1.3,Math.max(.6,S.bright+d*.1))*10)/10; }}; }
 function playMenu() { return [
+  {label:'photos', val:()=>T('run'), run:()=>savePhotos()},
   {label:'share', val:()=>T('run'), run:()=>share()}, {label:'export', val:()=>T('run'), run:()=>exportFile()},
   {label:'info', val:()=>T(C.showInfo?'on':'off'), step:()=>C.showInfo=!C.showInfo},
   {label:'thumbs', val:()=>T('run'), run:()=>{ C.ui='thumbs'; thumbs(); }}, {label:'del', val:()=>T('run'), run:()=>askDelete()}
@@ -677,10 +682,10 @@ async function showItem() {
   }
   render();
 }
-function enterPlay() { if (C.rec) stopRec(); C.ui = 'play'; refreshItems().then(()=>{ C.idx = C.items.length-1; showItem(); }); render(); }
+function enterPlay() { if (C.rec) stopRec(); C.ui = 'thumbs'; $('thumbs').innerHTML = ''; refreshItems().then(()=>{ C.idx = C.items.length-1; thumbs(); }); render(); }
 function exitPlay() { C.ui = 'shoot'; freeURL(); if (S.mode === 'play') { S.mode = 'auto'; setDial(); } render(); }
 async function thumbs() {
-  freeURL(); const start = Math.floor(C.idx/6)*6, list = await Promise.all(C.items.slice(start,start+6).map(id=>RC.store.get(id)));
+  freeURL(); C.item = null; const start = Math.floor(C.idx/6)*6, list = await Promise.all(C.items.slice(start,start+6).map(id=>RC.store.get(id)));
   if (C.ui !== 'thumbs') return;
   $('thumbs').innerHTML = list.map((it,i)=>`<button class="th ${start+i===C.idx?'on':''}" data-i="${start+i}"><img alt="" src="${esc(it.thumb)}">${it.kind==='video'?I.video:''}</button>`).join('');
   render();
@@ -696,11 +701,19 @@ async function share() {
   if (navigator.canShare?.({files:[f]})) { try { await navigator.share({files:[f]}); } catch (e) { if (e.name !== 'AbortError') msg('noShare',2200); } }
   else msg('noShare',2200);
 }
+/* Salvar no app Fotos: só é possível pela folha de compartilhamento do iOS */
+async function savePhotos() {
+  if (!C.item) return; const f = fileOf(C.item);
+  if (!navigator.canShare?.({files:[f]})) return exportFile();
+  msg(C.item.kind === 'video' ? 'pickVid' : 'pickImg', 2500);
+  try { await navigator.share({files:[f]}); } catch (e) { if (e.name !== 'AbortError') await exportFile(); }
+}
 async function exportFile() {
   if (!C.item) return; const f = fileOf(C.item);
   try {
     if (dl) await dl.save({filename:f.name, data:f});
     else { const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 4000); }
+    msg('fileOut', 2000);
   } catch (e) { RC.sound('error'); }
 }
 function playZoom(z) {
@@ -737,6 +750,7 @@ function render() {
   }
   if (C.ui === 'confirm') h += `<div class="dlg"><b>${I.trash} ${T('delq')}</b><div><span data-y="0" class="${C.yes?'':'sel'}">${T('no')}</span><span data-y="1" class="${C.yes?'sel':''}">${T('yes')}</span></div></div>`;
   if (C.count) h += `<div class="count">${C.count}</div>`;
+  if (C.ui === 'play' && it && C.pz === 1) h += `<button class="savebtn" data-save>${T('photos')}</button>`;
   if (C.msg) h += `<div class="msg">${T(C.msg)}</div>`;
   if (!RC.storeOK) h += `<div class="warn">${T('noStore')}</div>`;
   osd.innerHTML = h;
@@ -957,6 +971,7 @@ function press(a) {
   if (a === 'shutter') { if (C.ui === 'shoot') return void shoot(); if (C.ui==='play'||C.ui==='thumbs') return exitPlay(); closeMenu(); return; }
   if (C.count) { C.cancel = true; return; }
   RC.sound(a === 'set' ? 'ok' : 'nav');
+  if (C.ui === 'thumbs' && (a === 'menu' || a === 'del') && C.items.length) { C.ui = 'play'; return void showItem().then(()=>press(a)); }
   if (a === 'menu') { if (C.ui === 'menu') closeMenu(); else if (C.ui !== 'confirm') { if (C.err && C.ui==='shoot') { openMenu(); C.sel = MENU.findIndex(m=>m.label==='import'); render(); } else openMenu(); } }
   else if (a === 'disp') { if (C.err && C.ui==='shoot') useStill(testScene(),'test'); else if (C.ui==='play') { C.showInfo=!C.showInfo; render(); } else { S.disp = (S.disp+1)%4; RC.save(); render(); } }
   else if (a === 'play') { if (C.ui==='play'||C.ui==='thumbs') exitPlay(); else enterPlay(); }
@@ -986,6 +1001,7 @@ addEventListener('pointerup', () => endAF(true));
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
   if (b && (e.detail === 0 || b.dataset.a === 'set')) { const a = b.dataset.a; a==='wide'?zoom(-1):a==='tele'?zoom(1):press(a); return; } /* teclado/leitor de tela */
+  if (e.target.closest('[data-save]')) { RC.sound('ok'); return void savePhotos(); }
   const li = e.target.closest('[data-m]'), th = e.target.closest('[data-i]'), y = e.target.closest('[data-y]');
   if (li) { C.sel = +li.dataset.m; menuAct(1, true); RC.sound('nav'); }
   else if (th) { C.idx = +th.dataset.i; C.ui = 'play'; showItem(); }
